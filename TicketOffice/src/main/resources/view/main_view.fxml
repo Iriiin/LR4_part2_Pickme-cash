@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- View (V в MVC): только разметка окна, без логики.
+     fx:id связывает элемент с полем контроллера, onAction="#метод" — с обработчиком кнопки. -->
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.ticket.office.controller.MainController"
+            styleClass="root-pane">
+
+    <!-- ===================== Заголовок ===================== -->
+    <top>
+        <HBox styleClass="header" alignment="CENTER_LEFT" spacing="12">
+            <VBox spacing="2">
+                <Label text="Pickme-cash" styleClass="app-title"/>
+                <Label text="Касса концертных билетов · администратор" styleClass="app-subtitle"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Добавить 10 случайных покупателей" onAction="#onGenerate" styleClass="secondary"/>
+            <Button text="Обновить" onAction="#onRefresh" styleClass="secondary"/>
+        </HBox>
+    </top>
+
+    <!-- ===================== Таблица покупателей ===================== -->
+    <center>
+        <VBox spacing="8">
+            <padding><Insets top="12" right="12" bottom="0" left="16"/></padding>
+            <Label text="Покупатели в базе данных" styleClass="section-title"/>
+            <TableView fx:id="table" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="emailColumn" text="Email" prefWidth="190"/>
+                    <TableColumn fx:id="phoneColumn" text="Телефон" prefWidth="115"/>
+                    <TableColumn fx:id="ownerColumn" text="Покупатель / компания" prefWidth="160"/>
+                    <TableColumn fx:id="typeColumn" text="Тип" prefWidth="105"/>
+                    <TableColumn fx:id="eventColumn" text="Концерт" prefWidth="160"/>
+                    <TableColumn fx:id="zoneColumn" text="Тариф" prefWidth="85"/>
+                    <TableColumn fx:id="seatsColumn" text="Мест" prefWidth="50" styleClass="numeric"/>
+                    <TableColumn fx:id="optionsColumn" text="Опции" prefWidth="200"/>
+                    <TableColumn fx:id="promoColumn" text="Промокод" prefWidth="110"/>
+                    <TableColumn fx:id="priceColumn" text="К оплате, руб." prefWidth="105" styleClass="numeric"/>
+                    <TableColumn fx:id="statusColumn" text="Статус" prefWidth="90"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+    <!-- ===================== Форма и оплата ===================== -->
+    <right>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="side-scroll" prefWidth="380">
+            <VBox spacing="14">
+                <padding><Insets top="12" right="16" bottom="16" left="4"/></padding>
+
+                <!-- ····· Регистрация ····· -->
+                <VBox styleClass="card" spacing="10">
+                    <Label text="Новый покупатель" styleClass="section-title"/>
+                    <GridPane hgap="10" vgap="8">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="120" prefWidth="120"/>
+                            <ColumnConstraints hgrow="ALWAYS"/>
+                        </columnConstraints>
+
+                        <Label text="Email" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <TextField fx:id="emailField" promptText="anna@mail.ru" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                        <Label text="Телефон" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <TextField fx:id="phoneField" promptText="+7 900 123-45-67" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                        <Label text="Имя / компания" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <TextField fx:id="ownerField" promptText="Анна Смирнова" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                        <Label text="Концерт" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                        <ComboBox fx:id="concertBox" maxWidth="Infinity" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                        <Label text="Базовая цена, руб." GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                        <TextField fx:id="baseCostField" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                        <Label text="Тип билета" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                        <ComboBox fx:id="typeBox" maxWidth="Infinity" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                        <Label text="Тариф" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                        <ComboBox fx:id="zoneBox" maxWidth="Infinity" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+                        <Label text="Количество мест" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+                        <TextField fx:id="seatsField" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+
+                        <Label text="Опции" GridPane.rowIndex="8" GridPane.columnIndex="0" GridPane.valignment="TOP"/>
+                        <VBox spacing="6" GridPane.rowIndex="8" GridPane.columnIndex="1">
+                            <CheckBox fx:id="earlyCheck"/>
+                            <CheckBox fx:id="meetGreetCheck"/>
+                            <CheckBox fx:id="merchCheck"/>
+                        </VBox>
+
+                        <Label text="Промокод" GridPane.rowIndex="9" GridPane.columnIndex="0"/>
+                        <HBox spacing="6" GridPane.rowIndex="9" GridPane.columnIndex="1">
+                            <TextField fx:id="promoCodeField" promptText="ROCK10" HBox.hgrow="ALWAYS"/>
+                            <TextField fx:id="promoDiscountField" promptText="скидка, %" prefWidth="80"/>
+                        </HBox>
+
+                        <Label text="На счёте, руб." GridPane.rowIndex="10" GridPane.columnIndex="0"/>
+                        <TextField fx:id="balanceField" promptText="0" GridPane.rowIndex="10" GridPane.columnIndex="1"/>
+                    </GridPane>
+                    <HBox spacing="8" alignment="CENTER_RIGHT">
+                        <Button text="Очистить" onAction="#onClear" styleClass="secondary"/>
+                        <Button text="Зарегистрировать" onAction="#onRegister" defaultButton="true"/>
+                    </HBox>
+                </VBox>
+
+                <!-- ····· Оплата ····· -->
+                <VBox styleClass="card" spacing="10">
+                    <Label text="Оплата" styleClass="section-title"/>
+                    <Label text="Выберите строку в таблице или введите email" styleClass="hint" wrapText="true"/>
+                    <GridPane hgap="10" vgap="8">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="120" prefWidth="120"/>
+                            <ColumnConstraints hgrow="ALWAYS"/>
+                        </columnConstraints>
+                        <Label text="Email покупателя" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <TextField fx:id="payEmailField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                        <Label text="Чек отправить" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <ComboBox fx:id="channelBox" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    </GridPane>
+                    <HBox alignment="CENTER_RIGHT">
+                        <Button text="Провести оплату" onAction="#onPay"/>
+                    </HBox>
+                    <Separator/>
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <TextField fx:id="topUpField" promptText="сумма, руб." HBox.hgrow="ALWAYS"/>
+                        <Button text="Пополнить счёт" onAction="#onTopUp" styleClass="secondary"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </right>
+
+    <!-- ===================== Аналитика (Stream API) ===================== -->
+    <bottom>
+        <HBox styleClass="stats-bar" spacing="0">
+            <VBox styleClass="stat">
+                <Label text="ПОКУПАТЕЛЕЙ" styleClass="stat-label"/>
+                <Label fx:id="customersLabel" styleClass="stat-value"/>
+            </VBox>
+            <VBox styleClass="stat">
+                <Label text="ОПЛАЧЕНО БИЛЕТОВ" styleClass="stat-label"/>
+                <Label fx:id="paidLabel" styleClass="stat-value"/>
+            </VBox>
+            <VBox styleClass="stat">
+                <Label text="ПРОГНОЗ ВЫРУЧКИ" styleClass="stat-label"/>
+                <Label fx:id="forecastLabel" styleClass="stat-value"/>
+            </VBox>
+            <VBox styleClass="stat">
+                <Label text="ФАКТИЧЕСКАЯ ВЫРУЧКА" styleClass="stat-label"/>
+                <Label fx:id="revenueLabel" styleClass="stat-value"/>
+            </VBox>
+            <VBox styleClass="stat">
+                <Label text="СРЕДНИЙ ЧЕК" styleClass="stat-label"/>
+                <Label fx:id="averageLabel" styleClass="stat-value"/>
+            </VBox>
+        </HBox>
+    </bottom>
+</BorderPane>
